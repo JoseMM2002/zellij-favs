@@ -24,7 +24,7 @@ impl Favs {
             format!("{}", "Favorites".bold().dimmed())
         };
 
-        print_text_with_coordinates(Text::new(favs_title), 0, 1, None, None);
+        print_text_with_coordinates(Text::from(favs_title), 0, 1, None, None);
 
         let sessions_space = rows.saturating_sub(3);
         let skip = if self.cursor > sessions_space.saturating_sub(1) {
@@ -79,16 +79,16 @@ impl Favs {
                     assigned_number,
                     counters.dimmed()
                 );
-                Text::new(selected)
+                Text::from(selected)
             } else if self.mode == FavMode::AssignNumber
                 && self.current_column == Some(FavMode::NavigateFavs)
                 && selected_idx == i
             {
                 let editing_access_text =
                     format!("> {} {}", session.name.clone(), "(0-9)".dimmed());
-                Text::new(editing_access_text)
+                Text::from(editing_access_text)
             } else {
-                Text::new(format!(
+                Text::from(format!(
                     "{}{}{}",
                     session.name.clone(),
                     assigned_number,
@@ -104,7 +104,7 @@ impl Favs {
         } else {
             format!("{}", "Flush".bold().dimmed())
         };
-        print_text_with_coordinates(Text::new(flush_title), half_cols, 1, None, None);
+        print_text_with_coordinates(Text::from(flush_title), half_cols, 1, None, None);
 
         for (i, session) in self
             .flush_sessions
@@ -149,15 +149,15 @@ impl Favs {
                     assigned_number,
                     counts.dimmed()
                 );
-                Text::new(selected)
+                Text::from(selected)
             } else if self.mode == FavMode::AssignNumber
                 && self.current_column == Some(FavMode::NavigateFlush)
                 && selected_idx == i
             {
                 let editing_access_text = format!("> {} ({})", session.name.clone(), "0-9");
-                Text::new(editing_access_text)
+                Text::from(editing_access_text)
             } else {
-                Text::new(format!(
+                Text::from(format!(
                     "{}{}{}",
                     session.name.clone(),
                     assigned_number,
@@ -172,7 +172,7 @@ impl Favs {
         }
 
         let help_text = format!("{}", "Press '?' for help".dimmed().italic());
-        print_text_with_coordinates(Text::new(help_text), 0, rows - 1, None, None);
+        print_text_with_coordinates(Text::from(help_text), 0, rows - 1, None, None);
     }
 
     pub fn render_help_commands(&self) {

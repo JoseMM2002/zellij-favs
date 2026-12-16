@@ -47,10 +47,22 @@ pub fn match_navigation_keys(ctx: &mut Favs, key: &BareKey) -> bool {
                 .map(|session| session.name.clone())
                 .collect();
 
-            let _ = kill_sessions(&sessions_to_delete);
+            match kill_sessions(&sessions_to_delete) {
+                Ok(_) => (),
+                Err(e) => {
+                    ctx.error = Some(format!("Failed to kill sessions: {e}"));
+                    return true;
+                }
+            }
 
             for session in flush_sessions.iter() {
-                let _ = delete_dead_session(&session.name);
+                match delete_dead_session(session.name.as_str()) {
+                    Ok(_) => (),
+                    Err(e) => {
+                        ctx.error = Some(format!("Failed to delete session: {e}"));
+                        return true;
+                    }
+                }
             }
 
             ctx.flush_sessions
@@ -121,7 +133,6 @@ pub fn match_navigation_keys(ctx: &mut Favs, key: &BareKey) -> bool {
                 flush_sessions[ctx.cursor].clone()
             };
             switch_session(Some(session.name.as_str()));
-            close_focus();
         }
         BareKey::Esc | BareKey::Char('q') => {
             close_self();
@@ -132,13 +143,13 @@ pub fn match_navigation_keys(ctx: &mut Favs, key: &BareKey) -> bool {
         BareKey::Char('t') => ctx.display_tab_panes = !ctx.display_tab_panes,
 
         BareKey::Char(c) if c.is_ascii_digit() => {
+            close_focus();
             let digit = c.to_digit(10).unwrap() as u8;
             for session in ctx.fav_sessions.iter() {
                 if let Some(assigned) = session.assigned_number
                     && assigned == digit
                 {
                     switch_session(Some(session.name.as_str()));
-                    close_focus();
                 }
             }
             for session in ctx.flush_sessions.iter() {
@@ -146,7 +157,6 @@ pub fn match_navigation_keys(ctx: &mut Favs, key: &BareKey) -> bool {
                     && assigned == digit
                 {
                     switch_session(Some(session.name.as_str()));
-                    close_focus();
                 }
             }
         }

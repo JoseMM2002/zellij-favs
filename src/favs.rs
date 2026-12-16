@@ -140,7 +140,7 @@ impl ZellijPlugin for Favs {
             let error_text = format!("{}", error_label.red().bold());
             let x = cols.saturating_sub(error_label.chars().count());
             let y = rows.saturating_sub(1);
-            print_text_with_coordinates(Text::new(error_text), x, y, None, None);
+            print_text_with_coordinates(Text::from(error_text), x, y, None, None);
         }
     }
 }
